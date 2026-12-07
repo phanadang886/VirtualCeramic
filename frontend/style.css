@@ -38,7 +38,6 @@
 }
 
 html {
-  min-width: 320px;
   overflow-x: clip;
   scroll-behavior: smooth;
 }
@@ -46,7 +45,6 @@ html {
 body {
   position: relative;
   isolation: isolate;
-  min-width: 320px;
   min-height: 100vh;
   margin: 0;
   background: var(--trang-nga);
@@ -336,10 +334,6 @@ label:focus-visible {
   gap: var(--space-2);
 }
 
-.role-options-login {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .role-options-register {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -504,33 +498,9 @@ label:focus-visible {
   text-align: center;
 }
 
-.account-prompt label {
+.account-prompt a {
   color: var(--men-lam);
   font-weight: 600;
-  cursor: pointer;
-}
-
-.account-prompt label:hover {
-  text-decoration: underline;
-}
-
-.forgot-password {
-  margin: var(--space-2) 0 0;
-  text-align: center;
-}
-
-.forgot-password button {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--men-lam);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.forgot-password button:hover {
-  text-decoration: underline;
 }
 
 .admin-note {
@@ -662,10 +632,6 @@ label:focus-visible {
 
   .header-nav {
     gap: var(--space-4);
-  }
-
-  .header-nav > a:first-child {
-    display: none;
   }
 
   .auth-panel {

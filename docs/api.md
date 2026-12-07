@@ -82,7 +82,8 @@ Ký hiệu: ● bắt buộc · ○ tùy chọn · — không được
 
 | Nhóm endpoint | Artisan | Buyer | Admin | Công khai |
 |---|---|---|---|---|
-| `/api/auth/*` | ● | ● | ● | ○ register |
+| `/api/auth/*` | ● | ● | ● | ○ register / login |
+| `/api/store/*` | ○ xem danh mục | ● đặt đơn của mình | ○ xem danh mục | ○ xem danh mục |
 | `/api/workshops/me` | ● | — | ○ đọc | — |
 | `/api/workshops` | — | ○ đọc | ○ đọc | ● đọc |
 | `/api/products` | ● của mình | ○ đọc published | ● đọc | ○ đọc published |
@@ -103,28 +104,48 @@ Ký hiệu: ● bắt buộc · ○ tùy chọn · — không được
 
 Body:
 ```json
-{ "email": "x@vilabattrang.vn", "password": "…", "role": "artisan", "workshop_name": "Xưởng gốm men lam" }
+{ "email": "x@vilabattrang.vn", "password": "…", "role": "artisan", "name": "Người dùng mẫu", "workshop_name": "Xưởng gốm men lam" }
 ```
 
 - `201` → `{ "id": "…", "role": "artisan", "status": "pending" }`
+- Đăng ký `buyer` trả trạng thái `active` và đặt cookie phiên giống đăng nhập. `name` mặc định là phần trước dấu @ khi client cũ bỏ trống.
+- `workshop_name` bắt buộc với `artisan`.
 - `409` → email đã tồn tại
 - Tài khoản admin **không** tạo qua endpoint này (seed bằng `make seed`)
 
 ### `POST /api/auth/login`
-Body `{ "email": "…", "password": "…" }` → `200`:
+Body `{ "email": "…", "password": "…", "remember": false }` → `200` (`remember` tùy chọn):
 ```json
 {
-  "user": { "id": "…", "email": "…", "role": "artisan", "status": "active" },
+  "user": { "id": "…", "email": "…", "name": "Người dùng mẫu", "role": "artisan", "status": "active" },
   "expires_in": 3600
 }
 ```
 Đặt cookie `access_token` (httpOnly, `secure` theo `COOKIE_SECURE`, `samesite=lax`).
+- `remember: true` giữ cookie đến khi token hết hạn. Mặc định dùng cookie phiên trình duyệt.
 - `401` sai mật khẩu · `403` tài khoản `pending` hoặc `rejected` (kèm `reject_reason`)
 - `429` quá 5 lần/phút từ 1 IP
 
-### `POST /api/auth/logout` → `204` (xoá cookie)
+### `POST /api/auth/logout` → `204` (thu hồi phiên và xoá cookie)
 
 ### `GET /api/auth/me` → `200` thông tin user hiện tại
+
+Trả cùng cấu trúc `user` trong response đăng nhập. Phiên thiếu, hết hạn hoặc đã thu hồi trả `401`.
+
+## Cửa hàng bán lẻ demo
+
+| Endpoint | Kết quả |
+|---|---|
+| `GET /api/store/catalog` | `200` danh sách mẫu gồm `id`, `name` và `variants[]`. Mỗi phân loại có `id`, `label`, `unit_price` |
+| `POST /api/store/checkout/quote` | `200` báo giá từ danh mục máy chủ và thông tin giao hàng |
+| `POST /api/store/checkouts` | `201` xác nhận COD hoặc tạo bước xác thực demo |
+| `POST /api/store/checkouts/{checkout_id}/confirm` | `200` đơn đã xác nhận sau khi nhập mã |
+
+Ba endpoint POST yêu cầu phiên của khách hàng. Yêu cầu báo giá gồm `items[]` có `product_id`, `variant_id` và `quantity` từ 1 đến 20, cùng với `recipient`, `phone`, `address`, `shipping_method` (`standard` hoặc `express`), `payment_method` (`cod`, `bank_qr`, `card`, `wallet`) và `discount_code` tùy chọn. Báo giá trả các trường trên, thêm `name`, `variant`, `unit_price` và `total` cho từng dòng, cùng `subtotal`, `shipping_fee`, `discount` và `total` theo VND.
+
+Khi tạo đơn, client gửi thêm `request_id` (UUID v4) và `expected_total` đã rà soát. Gửi lại cùng yêu cầu giữ nguyên đơn. Tổng tiền hoặc nội dung yêu cầu xung đột trả `409`. Response tạo và xác thực gồm `id`, `order_code`, `status`, `payment_status` và `quote`. COD trả `confirmed` / `awaiting_cod` ngay. Các phương thức khác trả `awaiting_verification` cùng `demo_code` và thêm `qr_image` (PNG data URL) cho QR ngân hàng. QR chứa thông tin và mã xác nhận demo.
+
+Yêu cầu xác thực gồm `{ "code": "…" }` với sáu chữ số. Sai mã trả `400`, quá năm lần thử trả `429`, hết hạn sau năm phút trả `410`. Đơn của tài khoản khác trả `404`. Mã đúng chuyển đơn sang `confirmed` / `demo_paid`. Luồng này mô phỏng giao dịch và dùng dữ liệu mẫu.
 
 ---
 
