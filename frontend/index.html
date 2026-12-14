@@ -2,10 +2,487 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <title>vCraft — me may bel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Không gian số kết nối nghệ nhân Bát Tràng với những người yêu gốm."
+    />
+    <title>Bát Tràng — Gốm & Nếp Sống</title>
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="checkout.css" />
+    <script src="site.js" defer></script>
+    <script src="account.js" defer></script>
+    <script src="checkout.js" defer></script>
   </head>
   <body>
-    <h1>vCraft</h1>
-    <p>Khung frontend mẫu, thg Abui tự sửa file này nhé ku <a href="http://localhost:8000/health">API health</a>.</p>
+    <div id="home-view" class="home-view">
+      <a class="content-jump" href="#noi-dung">Đi đến nội dung</a>
+      <div class="home-announcement" id="trang-chu">Một chút men lam, một khoảng bình yên cho ngôi nhà của bạn</div>
+      <header class="home-header">
+        <div class="home-shell home-header-inner">
+          <a class="home-wordmark" href="#trang-chu" aria-label="Bát Tràng, trang chủ">
+            <span>BÁT TRÀNG</span>
+            <small>GỐM &amp; NẾP SỐNG</small>
+          </a>
+          <nav class="home-nav" aria-label="Điều hướng chính">
+            <a href="#trang-chu">Trang chủ</a>
+            <a href="#bo-suu-tap">Bộ sưu tập</a>
+            <a href="#cau-chuyen">Câu chuyện Bát Tràng</a>
+            <a href="#lien-he">Liên hệ</a>
+          </nav>
+          <div class="home-actions">
+            <button class="home-icon-button" type="button" id="toggle-search" aria-label="Mở tìm kiếm" aria-controls="home-search" aria-expanded="false">
+              <span class="home-icon icon-search" aria-hidden="true"></span>
+            </button>
+            <button class="home-icon-button" type="button" id="open-cart" aria-label="Mở giỏ hàng" aria-haspopup="dialog">
+              <span class="home-icon icon-bag" aria-hidden="true"></span>
+              <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+            </button>
+            <details class="home-mobile-nav">
+              <summary class="home-icon-button" aria-label="Danh mục">
+                <span class="home-icon icon-menu" aria-hidden="true"></span>
+              </summary>
+              <nav aria-label="Điều hướng điện thoại">
+                <a href="#trang-chu">Trang chủ</a>
+                <a href="#bo-suu-tap">Bộ sưu tập</a>
+                <a href="#cau-chuyen">Câu chuyện Bát Tràng</a>
+                <a href="#lien-he">Liên hệ</a>
+              </nav>
+            </details>
+            <a class="home-icon-button" id="guest-account" href="?view=dang-nhap" data-page-link aria-label="Đăng nhập" title="Đăng nhập">
+              <span class="home-icon icon-account" aria-hidden="true"></span>
+            </a>
+            <details class="home-account" id="signed-in-account" hidden>
+              <summary id="account-name"></summary>
+              <div class="home-account-menu">
+                <p id="full-account-name"></p>
+                <button class="home-button home-button-outline" id="logout" type="button">Đăng xuất</button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <form class="home-shell home-search" id="home-search" role="search" hidden>
+          <label class="visually-hidden" for="product-query">Tìm sản phẩm gốm</label>
+          <input id="product-query" name="q" type="search" placeholder="Tìm bình, tách trà, đĩa gốm…" />
+          <button class="home-button" type="submit">Tìm kiếm</button>
+        </form>
+      </header>
+      <p class="home-shell home-notice" id="account-notice" role="status" hidden></p>
+
+      <main id="noi-dung" tabindex="-1">
+        <section class="home-hero" aria-labelledby="home-title">
+          <div class="home-hero-copy">
+            <p class="home-kicker">Gốm Bát Tràng · Nét đẹp thường ngày</p>
+            <h1 id="home-title" tabindex="-1">Hồn đất Việt –<br class="home-hero-break" /> Sắc men ngàn đời</h1>
+            <p class="home-hero-description">Từ dáng gốm mộc mạc đến nét vẽ men lam, mỗi món đồ mang một lời mời sống chậm và trân trọng những điều gần gũi.</p>
+            <a class="home-button" href="#bo-suu-tap">Khám phá bộ sưu tập <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="home-hero-image">
+            <img src="assets/home/hero-vases-1200.webp" srcset="assets/home/hero-vases-400.webp 400w, assets/home/hero-vases-1200.webp 1200w" sizes="(max-width: 880px) max(430px, 100vw), max(610px, 52vw)" alt="Hai bình gốm men lam trên nền đỏ" width="1200" height="1200" fetchpriority="high" />
+            <figcaption>Dấu ấn men lam</figcaption>
+          </figure>
+        </section>
+
+        <section class="home-band home-collection" id="bo-suu-tap" aria-labelledby="collection-title">
+          <div class="home-shell">
+            <div class="home-section-heading">
+              <div>
+                <p class="home-kicker">Được chọn cho bạn</p>
+                <h2 id="collection-title" tabindex="-1">Những dáng gốm thân thương</h2>
+              </div>
+              <a class="home-text-link" id="show-all-products" href="#bo-suu-tap">Xem tất cả <span aria-hidden="true">↗</span></a>
+            </div>
+            <p id="search-results" role="status" hidden></p>
+            <div class="home-product-grid">
+              <article class="home-product" data-product-id="binh-men-lam" aria-labelledby="blue-vase-title">
+                <img src="assets/home/blue-vase-400.webp" srcset="assets/home/blue-vase-400.webp 400w, assets/home/blue-vase-1200.webp 1200w" sizes="(max-width: 540px) 100vw, (max-width: 1000px) 50vw, 25vw" alt="Bình gốm men lam trên tủ gỗ" width="400" height="533" loading="lazy" />
+                <div class="home-product-info">
+                  <h3 id="blue-vase-title">Bình men lam</h3>
+                  <p>Gốm men lam · Họa tiết vẽ tay</p>
+                  <strong>680.000 ₫</strong>
+                  <div class="home-product-actions">
+                    <button class="home-button home-button-outline" type="button" data-product-details>Xem chi tiết</button>
+                    <button class="home-button" type="button" data-cart-add>Thêm vào giỏ</button>
+                  </div>
+                </div>
+              </article>
+              <article class="home-product" data-product-id="tach-tra-lam-ngoc" aria-labelledby="porcelain-set-title">
+                <img src="assets/home/porcelain-set-400.webp" srcset="assets/home/porcelain-set-400.webp 400w, assets/home/porcelain-set-1200.webp 1200w" sizes="(max-width: 540px) 100vw, (max-width: 1000px) 50vw, 25vw" alt="Bộ gốm sứ xanh trắng bày trên khay gỗ" width="400" height="266" loading="lazy" />
+                <div class="home-product-info">
+                  <h3 id="porcelain-set-title">Tách trà lam ngọc</h3>
+                  <p>Gốm phủ men · Sắc xanh ngọc</p>
+                  <strong>320.000 ₫</strong>
+                  <div class="home-product-actions">
+                    <button class="home-button home-button-outline" type="button" data-product-details>Xem chi tiết</button>
+                    <button class="home-button" type="button" data-cart-add>Thêm vào giỏ</button>
+                  </div>
+                </div>
+              </article>
+              <article class="home-product" data-product-id="dia-hoa-sen" aria-labelledby="tea-set-title">
+                <img src="assets/home/tea-set-400.webp" srcset="assets/home/tea-set-400.webp 400w, assets/home/tea-set-1200.webp 1200w" sizes="(max-width: 540px) 100vw, (max-width: 1000px) 50vw, 25vw" alt="Ấm và chén gốm màu trắng có hoa văn xanh" width="400" height="600" loading="lazy" />
+                <div class="home-product-info">
+                  <h3 id="tea-set-title">Đĩa vẽ tay hoa sen</h3>
+                  <p>Gốm men trắng · Hoa văn xanh</p>
+                  <strong>450.000 ₫</strong>
+                  <div class="home-product-actions">
+                    <button class="home-button home-button-outline" type="button" data-product-details>Xem chi tiết</button>
+                    <button class="home-button" type="button" data-cart-add>Thêm vào giỏ</button>
+                  </div>
+                </div>
+              </article>
+              <article class="home-product" data-product-id="lo-dang-vo" aria-labelledby="vases-title">
+                <img src="assets/home/hero-vases-400.webp" srcset="assets/home/hero-vases-400.webp 400w, assets/home/hero-vases-1200.webp 1200w" sizes="(max-width: 540px) 100vw, (max-width: 1000px) 50vw, 25vw" alt="Lọ dáng vò vẽ hoa văn men lam" width="400" height="400" loading="lazy" />
+                <div class="home-product-info">
+                  <h3 id="vases-title">Lọ dáng vò</h3>
+                  <p>Gốm men lam · Dáng cổ điển</p>
+                  <strong>590.000 ₫</strong>
+                  <div class="home-product-actions">
+                    <button class="home-button home-button-outline" type="button" data-product-details>Xem chi tiết</button>
+                    <button class="home-button" type="button" data-cart-add>Thêm vào giỏ</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="home-band" id="cau-chuyen" aria-labelledby="story-title">
+          <div class="home-shell home-split home-story">
+            <img class="home-story-image" src="assets/home/artisan-1200.webp" srcset="assets/home/artisan-400.webp 400w, assets/home/artisan-1200.webp 1200w" sizes="(max-width: 880px) 100vw, 50vw" alt="Nghệ nhân dùng cọ vẽ hoa văn lên thân bình gốm" width="1200" height="800" loading="lazy" />
+            <div>
+              <p class="home-kicker">Câu chuyện của đất &amp; lửa</p>
+              <h2 id="story-title">Nơi đôi bàn tay kể chuyện</h2>
+              <p>Bát Tràng gợi nhớ về nhịp sống bên bàn xoay, những nét cọ chậm rãi và sắc men xanh trên nền gốm sáng. Chúng tôi yêu vẻ đẹp của đồ vật được nâng niu trong từng công đoạn.</p>
+              <blockquote>“Một dáng gốm đẹp không chỉ để ngắm, mà còn để sống cùng.”</blockquote>
+              <details class="home-story-more">
+                <summary class="home-button home-button-outline">Đọc câu chuyện <span aria-hidden="true">↗</span></summary>
+                <p>Từ khối đất đã được nhào nhuyễn, người thợ vuốt dáng trên bàn xoay, sửa từng đường cong rồi để gốm se mặt. Sau khi vẽ hoa văn và phủ men, người thợ đưa gốm vào lò để nhiệt độ làm hiện sắc men lam.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="home-band home-editorial" aria-labelledby="editorial-title">
+          <div class="home-shell home-split">
+            <div>
+              <p class="home-kicker">Góc cảm hứng</p>
+              <h2 id="editorial-title">Khoảng lặng đẹp trên bàn trà</h2>
+              <p>Chỉ cần một chiếc tách vừa tay, một nhành hoa và chút ánh sáng dịu, những khoảnh khắc thường ngày cũng trở nên đáng nhớ.</p>
+              <a class="home-text-link" href="#bo-suu-tap">Chọn món gốm của bạn <span aria-hidden="true">↗</span></a>
+            </div>
+            <img class="home-editorial-image" src="assets/home/tea-table-1200.webp" srcset="assets/home/tea-table-400.webp 400w, assets/home/tea-table-1200.webp 1200w" sizes="(max-width: 880px) 100vw, 50vw" alt="Bộ ấm chén men lam trên bàn trà dưới ánh nắng" width="1200" height="800" loading="lazy" />
+          </div>
+        </section>
+      </main>
+
+      <footer class="home-footer" id="lien-he">
+        <div class="home-shell">
+          <div class="home-footer-grid">
+            <div>
+              <a class="home-wordmark" href="#trang-chu">
+                <span>BÁT TRÀNG</span>
+                <small>GỐM &amp; NẾP SỐNG</small>
+              </a>
+              <p>Những món gốm mang vẻ đẹp của đất Việt, cho một nếp sống dịu dàng và gần gũi hơn mỗi ngày.</p>
+              <div class="home-social">
+                <a href="https://www.instagram.com/">Instagram</a>
+                <a href="https://www.facebook.com/">Facebook</a>
+              </div>
+            </div>
+            <div>
+              <h2>Khám phá</h2>
+              <nav aria-label="Điều hướng cuối trang">
+                <a href="#trang-chu">Trang chủ</a>
+                <a href="#bo-suu-tap">Bộ sưu tập</a>
+                <a href="#cau-chuyen">Câu chuyện Bát Tràng</a>
+                <a href="#lien-he">Liên hệ</a>
+                <a href="?view=dang-nhap" data-page-link data-guest-only>Đăng nhập</a>
+                <a href="?view=dang-ky" data-page-link data-guest-only>Đăng ký</a>
+              </nav>
+            </div>
+            <div>
+              <h2>Thư từ Bát Tràng</h2>
+              <p>Nhận một chút cảm hứng gốm và những câu chuyện mới qua email.</p>
+              <form id="home-newsletter">
+                <label for="newsletter-email">Địa chỉ email</label>
+                <div class="newsletter-fields">
+                  <input id="newsletter-email" name="email" type="email" placeholder="email@cuaban.com" autocomplete="email" required />
+                  <button class="home-button" type="submit">Đăng ký</button>
+                </div>
+                <p id="newsletter-status" role="status"></p>
+              </form>
+            </div>
+          </div>
+          <details class="home-design">
+            <summary>Hệ thống thiết kế <span aria-hidden="true">＋</span></summary>
+            <p>Màu men lam, nền trắng ngà và điểm nhấn đất nung.</p>
+          </details>
+          <div class="home-footer-bottom">
+            <span>© Bát Tràng — một không gian gốm đầy cảm hứng.</span>
+            <span>Dữ liệu mẫu · Được tạo với sự trân trọng dành cho nghề gốm Việt.</span>
+          </div>
+        </div>
+      </footer>
+
+      <dialog class="home-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+        <form method="dialog"><button class="home-dialog-close" aria-label="Đóng chi tiết sản phẩm">×</button></form>
+        <img id="product-dialog-image" src="assets/home/blue-vase-400.webp" alt="" width="400" height="400" loading="lazy" />
+        <h2 id="product-dialog-title"></h2>
+        <p id="product-dialog-description"></p>
+        <form id="product-options">
+          <div class="shop-fields">
+            <label for="product-variant">Phân loại</label>
+            <select id="product-variant" name="variant" required></select>
+            <label for="product-quantity">Số lượng</label>
+            <input id="product-quantity" name="quantity" type="number" min="1" max="20" step="1" value="1" required />
+          </div>
+          <strong id="product-dialog-price"></strong>
+          <button class="home-button" type="submit">Thêm vào giỏ</button>
+        </form>
+        <p id="product-dialog-status" role="status"></p>
+      </dialog>
+      <dialog class="home-dialog home-cart" id="cart-dialog" aria-labelledby="cart-title">
+        <form method="dialog"><button class="home-dialog-close" aria-label="Đóng giỏ hàng">×</button></form>
+        <h2 id="cart-title">Giỏ hàng</h2>
+        <p id="cart-empty">Giỏ hàng của bạn đang trống. Hãy chọn một món gốm yêu thích nhé.</p>
+        <ul id="cart-items" hidden></ul>
+        <p id="cart-total" hidden></p>
+        <div class="shop-actions">
+          <button class="home-button" type="button" id="start-checkout" hidden>Tiến hành đặt hàng</button>
+          <form method="dialog"><button class="home-button home-button-outline" id="close-cart">Tiếp tục khám phá</button></form>
+        </div>
+        <p id="cart-message" role="status"></p>
+      </dialog>
+      <dialog class="home-dialog checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+        <form method="dialog"><button class="home-dialog-close" aria-label="Đóng đặt hàng">×</button></form>
+        <p class="home-kicker">Dữ liệu mẫu</p>
+        <h2 id="checkout-title" tabindex="-1">Đặt hàng</h2>
+        <form id="checkout-details" class="checkout-step" method="post" novalidate>
+          <fieldset>
+            <legend>Giao hàng</legend>
+            <div class="checkout-contact">
+              <div class="shop-fields">
+                <label for="recipient">Người nhận</label>
+                <input id="recipient" name="recipient" autocomplete="shipping name" required minlength="2" maxlength="100" />
+              </div>
+              <div class="shop-fields">
+                <label for="phone">Số điện thoại</label>
+                <input id="phone" name="phone" type="tel" autocomplete="shipping tel" required minlength="9" maxlength="24" />
+              </div>
+            </div>
+            <div class="shop-fields">
+              <label for="address">Địa chỉ giao hàng</label>
+              <textarea id="address" name="address" rows="2" autocomplete="shipping street-address" required minlength="8" maxlength="240"></textarea>
+            </div>
+            <div class="shop-fields">
+              <label for="shipping-method">Hình thức vận chuyển</label>
+              <select id="shipping-method" name="shipping_method" required>
+                <option value="standard">Giao tiêu chuẩn</option>
+                <option value="express">Giao nhanh</option>
+              </select>
+            </div>
+          </fieldset>
+          <fieldset class="checkout-payment">
+            <legend>Phương thức thanh toán</legend>
+            <label><input type="radio" name="payment_method" value="cod" checked /> Thanh toán khi nhận hàng</label>
+            <label><input type="radio" name="payment_method" value="bank_qr" /> Chuyển khoản qua QR</label>
+            <label><input type="radio" name="payment_method" value="card" /> Thẻ tín dụng hoặc ghi nợ</label>
+            <label><input type="radio" name="payment_method" value="wallet" /> Ví điện tử</label>
+            <p>Chế độ demo. Dùng mã xác nhận mẫu cho các phương thức trả trước.</p>
+          </fieldset>
+          <div class="shop-fields">
+            <label for="discount-code">Mã giảm giá (không bắt buộc)</label>
+            <input id="discount-code" name="discount_code" placeholder="MENLAM10" maxlength="24" />
+          </div>
+          <button class="home-button" type="submit">Kiểm tra đơn hàng</button>
+        </form>
+        <section id="checkout-review" class="checkout-step" hidden>
+          <p id="review-delivery"></p>
+          <p id="review-payment"></p>
+          <ul class="checkout-lines" id="review-items"></ul>
+          <dl class="checkout-totals">
+            <div><dt>Tạm tính</dt><dd id="review-subtotal"></dd></div>
+            <div><dt>Phí giao hàng</dt><dd id="review-shipping"></dd></div>
+            <div><dt id="review-discount-label">Giảm giá</dt><dd id="review-discount"></dd></div>
+            <div><dt>Tổng thanh toán</dt><dd id="review-total"></dd></div>
+          </dl>
+          <div class="shop-actions">
+            <button class="home-button" type="button" id="place-order">Xác nhận đơn hàng</button>
+            <button class="home-button home-button-outline" type="button" id="edit-order">Sửa thông tin</button>
+          </div>
+        </section>
+        <form id="checkout-verification" class="checkout-step" method="post" novalidate hidden>
+          <p id="verification-instructions"></p>
+          <img id="verification-qr" alt="Mã QR thanh toán mẫu" width="180" height="180" hidden />
+          <p>Mã demo <strong id="demo-code"></strong></p>
+          <div class="shop-fields">
+            <label for="verification-code">Mã xác nhận gồm 6 chữ số</label>
+            <input id="verification-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+          </div>
+          <div class="shop-actions">
+            <button class="home-button" type="submit">Xác thực và hoàn tất</button>
+            <button class="home-button home-button-outline" type="button" id="restart-order">Về thông tin giao hàng</button>
+          </div>
+        </form>
+        <section id="checkout-success" class="checkout-step" hidden>
+          <p>Mã đơn <strong id="completed-order-code"></strong></p>
+          <p id="completed-order-status"></p>
+          <p id="completed-order-delivery"></p>
+          <form method="dialog"><button class="home-button">Tiếp tục khám phá</button></form>
+        </section>
+        <p id="checkout-message" class="form-message" role="status"></p>
+      </dialog>
+    </div>
+
+    <div id="account-view" hidden>
+      <div class="photo-wall" aria-hidden="true">
+        <div class="photo-wall-track">
+          <div class="photo-wall-sequence">
+            <img src="assets/1.jpg" alt="" width="736" height="920" />
+            <img src="assets/2.jpg" alt="" width="735" height="980" />
+            <img src="assets/3.jpg" alt="" width="564" height="846" />
+            <img src="assets/4.jpg" alt="" width="720" height="1280" />
+            <img src="assets/5.jpg" alt="" width="736" height="1107" />
+          </div>
+          <div class="photo-wall-sequence">
+            <img src="assets/1.jpg" alt="" width="736" height="920" />
+            <img src="assets/2.jpg" alt="" width="735" height="980" />
+            <img src="assets/3.jpg" alt="" width="564" height="846" />
+            <img src="assets/4.jpg" alt="" width="720" height="1280" />
+            <img src="assets/5.jpg" alt="" width="736" height="1107" />
+          </div>
+          <div class="photo-wall-sequence">
+            <img src="assets/1.jpg" alt="" width="736" height="920" />
+            <img src="assets/2.jpg" alt="" width="735" height="980" />
+            <img src="assets/3.jpg" alt="" width="564" height="846" />
+            <img src="assets/4.jpg" alt="" width="720" height="1280" />
+            <img src="assets/5.jpg" alt="" width="736" height="1107" />
+          </div>
+          <div class="photo-wall-sequence">
+            <img src="assets/1.jpg" alt="" width="736" height="920" />
+            <img src="assets/2.jpg" alt="" width="735" height="980" />
+            <img src="assets/3.jpg" alt="" width="564" height="846" />
+            <img src="assets/4.jpg" alt="" width="720" height="1280" />
+            <img src="assets/5.jpg" alt="" width="736" height="1107" />
+          </div>
+        </div>
+      </div>
+      <header class="site-header" id="top">
+        <div class="site-header-inner">
+          <a class="wordmark" href="./index.html" data-page-link aria-label="vCraft, về trang chủ">
+            <img class="brand-logo" src="assets/logo.png" alt="vCraft — làng gốm Bát Tràng" width="174" height="80" />
+          </a>
+          <nav class="header-nav" aria-label="Điều hướng chính">
+            <a href="./index.html" data-page-link>Về trang chủ</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="page-shell">
+        <section class="brand-hero" aria-labelledby="brand-title">
+          <h1 id="brand-title"><span>BÁT</span><span>TRÀNG</span></h1>
+          <p class="brand-hero-tagline">Hồn đất Việt – Sắc men ngàn đời</p>
+          <p class="brand-hero-description">Khám phá tinh hoa gốm sứ truyền thống qua từng tác phẩm.</p>
+        </section>
+
+        <main class="auth-layout">
+          <section class="auth-panel" aria-labelledby="auth-title">
+            <div class="auth-content">
+              <div class="auth-heading">
+                <p class="eyebrow">Chào mừng đến với vCraft</p>
+                <h2 id="auth-title" tabindex="-1">Bắt đầu hành trình</h2>
+                <p>Đăng nhập hoặc tạo tài khoản để tiếp tục.</p>
+              </div>
+
+              <fieldset class="auth-switch">
+                <legend class="visually-hidden">Chọn hình thức</legend>
+                <input class="visually-hidden" type="radio" name="auth-mode" id="mode-login" aria-label="Đăng nhập" checked />
+                <label for="mode-login">Đăng nhập</label>
+                <input class="visually-hidden" type="radio" name="auth-mode" id="mode-register" aria-label="Tạo tài khoản" />
+                <label for="mode-register">Tạo tài khoản</label>
+              </fieldset>
+
+              <div class="auth-pages">
+                <section class="auth-page login-page" id="login-panel">
+                  <form class="auth-form" id="login-form" method="post" novalidate>
+                    <div class="field">
+                      <label for="login-email">Email</label>
+                      <input id="login-email" name="email" type="email" placeholder="ten@example.com" autocomplete="username" required maxlength="254" />
+                    </div>
+                    <div class="field">
+                      <div class="field-heading">
+                        <label for="login-password">Mật khẩu</label>
+                        <span class="field-aside">Tối thiểu 8 ký tự</span>
+                      </div>
+                      <input id="login-password" name="password" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required maxlength="128" />
+                    </div>
+                    <div class="form-options">
+                      <label class="check-label" for="remember-me">
+                        <input id="remember-me" name="remember" type="checkbox" />
+                        <span>Ghi nhớ đăng nhập</span>
+                      </label>
+                      <span class="secure-note">Bảo mật tài khoản</span>
+                    </div>
+                    <p id="login-message" class="form-message" role="status"></p>
+                    <button class="submit-button" type="submit">
+                      <span>Đăng nhập</span><span class="button-arrow" aria-hidden="true">↗</span>
+                    </button>
+                  </form>
+                  <p class="account-prompt">Chưa có tài khoản? <a href="?view=dang-ky" data-page-link>Đăng ký ngay</a></p>
+                  <p class="admin-note">Tài khoản quản trị được cấp bởi Ban quản lý làng nghề.</p>
+                </section>
+
+                <section class="auth-page register-page" id="register-panel">
+                  <form class="auth-form" id="register-form" method="post" novalidate>
+                    <fieldset class="role-fieldset">
+                      <legend>Tạo tài khoản dành cho</legend>
+                      <div class="role-options role-options-register">
+                        <input class="visually-hidden" type="radio" name="role" id="register-artisan" value="artisan" />
+                        <label for="register-artisan"><span>Hộ gia đình</span><small>Nghệ nhân</small></label>
+                        <input class="visually-hidden" type="radio" name="role" id="register-buyer" value="buyer" checked />
+                        <label for="register-buyer"><span>Khách hàng</span><small>Người yêu gốm</small></label>
+                      </div>
+                    </fieldset>
+
+                    <div class="field">
+                      <label for="register-name">Họ và tên</label>
+                      <input id="register-name" name="name" type="text" placeholder="Tên của bạn" autocomplete="name" required minlength="2" maxlength="100" />
+                    </div>
+                    <div class="field workshop-field">
+                      <label for="workshop-name">Tên hộ / xưởng</label>
+                      <input id="workshop-name" name="workshop_name" type="text" placeholder="Ví dụ: Xưởng gốm nhà mình" autocomplete="organization" minlength="2" maxlength="120" disabled />
+                      <span class="field-hint">Tài khoản nghệ nhân sẽ chờ Ban quản lý duyệt.</span>
+                    </div>
+                    <div class="field">
+                      <label for="register-email">Email</label>
+                      <input id="register-email" name="email" type="email" placeholder="ten@example.com" autocomplete="username" required maxlength="254" />
+                    </div>
+                    <div class="field">
+                      <label for="register-password">Tạo mật khẩu</label>
+                      <input id="register-password" name="password" type="password" placeholder="Ít nhất 8 ký tự" autocomplete="new-password" required minlength="8" maxlength="128" />
+                    </div>
+                    <p id="register-message" class="form-message" role="status"></p>
+                    <button class="submit-button" type="submit">
+                      <span>Tạo tài khoản</span><span class="button-arrow" aria-hidden="true">↗</span>
+                    </button>
+                  </form>
+                  <p class="account-prompt">Đã có tài khoản? <a href="?view=dang-nhap" data-page-link>Đăng nhập</a></p>
+                  <p class="admin-note">Tài khoản quản trị được cấp bởi Ban quản lý làng nghề.</p>
+                </section>
+              </div>
+
+              <p class="prototype-note">Dữ liệu mẫu</p>
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          <span>© 2026 vCraft · Làng gốm Bát Tràng</span>
+          <span>Giữ nghề xưa, kể chuyện mới.</span>
+        </footer>
+      </div>
+    </div>
   </body>
 </html>
